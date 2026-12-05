@@ -47,19 +47,19 @@ export const PORTAL = [
 ];
 
 export const PRICING_FAQ = [
-  { q: "What does the platform cost?", a: "The agency workspace is $49 per month. Billing is not switched on yet, so creating a workspace is free for now. The CRM, client portal and fulfillment tracking are being added to the workspace." },
-  { q: "What about the cost of building for my clients?", a: "The plan is for client builds to be quoted at wholesale inside your workspace, with you setting your own retail price. Ordering is being built now and is not open yet." },
+  { q: "What does the platform cost?", a: "The agency workspace is $49 per month. Billing is not switched on yet, so creating a workspace is free for now. The workspace includes demo configuration, client intake and order tracking. Features without service connections are labeled." },
+  { q: "What about the cost of building for my clients?", a: "The plan is for client builds to be quoted at wholesale inside your workspace, with you setting your own retail price. Build rates, turnaround times and revision limits are awaiting confirmation. An estimate is not a charge." },
   { q: "Can I use the pricing calculator before I sign up?", a: "Yes. The calculator on the Resources page works with your own numbers and does not need an account." },
-  { q: "Do voice and messaging cost extra?", a: "Usage-based items such as voice minutes and SMS are metered. Your workspace shows usage against limits so there are no surprises." },
+  { q: "Do voice and messaging cost extra?", a: "Voice and chat allowances and pricing are awaiting confirmation. The Usage screen distinguishes measured totals from meters that are not connected." },
 ];
 
 export const HOME_FAQ = [
   { q: "Do I need technical skills to run an AI agency on SFB Connect?", a: "No. You sell and manage the relationship. Fulfillment tooling is the next thing we are building. A technical background helps but is not required." },
-  { q: "Are the demos on the homepage live AI?", a: "No. The panels on this page are scripted simulations and are labeled as such. Inside your workspace you build demos around a real business's own details." },
+  { q: "Are the demos on the homepage live AI?", a: "The CRM and booking scenes use fictional sample data. Chat is not connected yet. Voice is available only when the provider is configured, and starts only after you press the call button." },
   { q: "Can I use my own brand and domain?", a: "Yes. Demos and client portals use your logo and colors. A custom domain attaches only after DNS verification, so no one can claim a domain that isn't theirs." },
   { q: "Do you guarantee results for my clients?", a: "No, and you shouldn't either. The ROI tools use transparent formulas from your own inputs and are labeled as estimates." },
   { q: "Who sees my clients and leads?", a: "Only your agency. Each agency's data is isolated from every other agency and from SFB Connect's own internal sales data." },
-  { q: "What happens to messages and calls?", a: "Nothing is sent during a demo. Production messaging only runs where it is configured and consent exists, with opt-outs honored." },
+  { q: "What happens to messages and calls?", a: "Sample CRM and booking scenes send nothing. If you start an available live voice call, your microphone audio goes to the voice provider and may be recorded. Use fictional details. Chat and portal messaging are not connected." },
 ];
 
 export const SOLUTION_NOTES: Record<string, string> = {};

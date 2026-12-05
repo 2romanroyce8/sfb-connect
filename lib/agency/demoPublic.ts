@@ -4,7 +4,7 @@ import type { Trade } from "@/lib/mk/trades";
 // Public read of ONE published demo plus the owning agency's public branding. Service client on purpose (visitors are anonymous), but it selects only
 // public columns and only status = 'published'; nothing about clients, members or other demos is reachable from here.
 export type PublicDemo = {
-  id: string; agencyId: string; agencySlug: string; slug: string; businessName: string; website: string | null; location: string | null; industryKey: string | null;
+  config: unknown; id: string; agencyId: string; agencySlug: string; slug: string; businessName: string; website: string | null; location: string | null; industryKey: string | null;
   brand: { name: string; logoUrl: string | null; color: string | null; bookingUrl: string | null; contactEmail: string | null };
   pack: { name: string; services: string[]; questions: string[] } | null;
 };
@@ -17,7 +17,7 @@ export async function getPublicDemo(agencySlug: string, slug: string): Promise<P
   const db = createSupabaseServiceClient();
   const { data: ag } = await db.from("agencies").select("id, slug, name, status").eq("slug", agencySlug).maybeSingle();
   if (!ag || ag.status !== "active") return null;
-  const { data: d } = await db.from("agy_demo_projects").select("id, slug, business_name, website_url, location, industry_key, status").eq("agency_id", ag.id).eq("slug", slug).eq("status", "published").maybeSingle();
+  const { data: d } = await db.from("agy_demo_projects").select("id, slug, business_name, website_url, location, industry_key, config, status").eq("agency_id", ag.id).eq("slug", slug).eq("status", "published").maybeSingle();
   if (!d) return null;
   const [{ data: b }, { data: p }] = await Promise.all([
     db.from("agency_branding").select("display_name, logo_url, primary_color, contact_email, booking_url").eq("agency_id", ag.id).maybeSingle(),
@@ -25,7 +25,7 @@ export async function getPublicDemo(agencySlug: string, slug: string): Promise<P
   ]);
   const cfg = (p?.config ?? {}) as { services?: string[]; qualification_questions?: string[] };
   return {
-    id: d.id as string, agencyId: ag.id as string, agencySlug: ag.slug as string, slug: d.slug as string, businessName: d.business_name as string, website: httpsOnly(d.website_url), location: (d.location as string | null) ?? null, industryKey: (d.industry_key as string | null) ?? null,
+    config: d.config, id: d.id as string, agencyId: ag.id as string, agencySlug: ag.slug as string, slug: d.slug as string, businessName: d.business_name as string, website: httpsOnly(d.website_url), location: (d.location as string | null) ?? null, industryKey: (d.industry_key as string | null) ?? null,
     brand: { name: (b?.display_name as string) || (ag.name as string), logoUrl: httpsOnly(b?.logo_url), color: HEX.test(String(b?.primary_color ?? "")) ? (b!.primary_color as string) : null, bookingUrl: httpsOnly(b?.booking_url), contactEmail: typeof b?.contact_email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.contact_email) ? b.contact_email : null },
     pack: p ? { name: p.name as string, services: Array.isArray(cfg.services) ? cfg.services.slice(0, 8) : [], questions: Array.isArray(cfg.qualification_questions) ? cfg.qualification_questions.slice(0, 5) : [] } : null,
   };

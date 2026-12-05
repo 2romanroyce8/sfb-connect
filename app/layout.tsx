@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { Inter, IBM_Plex_Mono, Instrument_Serif, DM_Sans } from "next/font/google";
 import "./theme-tokens.css";
 import "./globals.css";
@@ -67,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${mono.variable} ${instrumentSerif.variable} ${dmSans.variable}`}
+      className={`${inter.variable} ${mono.variable} ${instrumentSerif.variable} ${dmSans.variable} ${GeistSans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -77,19 +78,6 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         <ThemeSync />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "SFB Connect",
-              url: siteUrl,
-              description:
-                "AI Presence Optimization — SFB Connect analyzes and optimizes the digital signals AI systems use when evaluating and recommending businesses.",
-            }),
-          }}
-        />
         {children}
       </body>
     </html>

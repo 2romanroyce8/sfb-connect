@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { rateLimit } from "@/lib/agent/store";
 import { tradeByKey, type Trade } from "@/lib/mk/trades";
 import { getPublicDemo, demoToTrade } from "@/lib/agency/demoPublic";
-import { receptionistPrompt } from "@/lib/mk/voicePrompt";
+import { receptionistPrompt, firstMessage } from "@/lib/mk/voicePrompt";
 import { ensureAgent, ensureOverrides, signedUrl, voiceConfigured } from "@/lib/mk/elevenlabs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const agentId = await ensureAgent();
     await ensureOverrides(agentId);
     const url = await signedUrl(agentId);
-    return NextResponse.json({ signedUrl: url, overrides: { agent: { prompt: { prompt: receptionistPrompt(trade) } } }, maxSeconds: 180 });
+    return NextResponse.json({ signedUrl: url, overrides: { agent: { first_message: firstMessage(trade), prompt: { prompt: receptionistPrompt(trade) } } }, maxSeconds: 180 });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[voice-demo]", msg);

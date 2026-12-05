@@ -166,7 +166,7 @@ export default function HandsHero() {
   }, []);
 
   return (
-    <section id="hero" className="relative isolate h-[100svh] min-h-[660px] overflow-hidden bg-[#f7f7f5] font-sans text-[#111]">
+    <section id="hero" className="relative isolate h-[100svh] min-h-[660px] overflow-hidden bg-white font-sans text-[#111]">
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
       <nav aria-label="Homepage" className="relative z-10 mx-auto flex max-w-4xl items-center justify-between gap-6 px-[18px] pt-[22px] text-[13.5px] md:justify-center md:gap-9 md:pt-9">
         <Link href="/" className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold">
@@ -185,7 +185,7 @@ export default function HandsHero() {
       </nav>
 
       <div className="absolute left-1/2 top-[20%] z-10 w-[min(92%,720px)] -translate-x-1/2 text-center md:top-[24.5%]">
-        <h1 className="text-[clamp(38px,3.75vw,68px)] font-medium leading-[1.04] tracking-[-0.035em]">
+        <h1 style={{fontFamily:"var(--font-geist-sans), var(--font-inter), sans-serif"}} className="text-[clamp(38px,3.75vw,68px)] font-medium leading-[1.04] tracking-[-0.035em]">
           <span className="block text-[#6b6b6b]">Your agency.</span>
           Your brand.
         </h1>
