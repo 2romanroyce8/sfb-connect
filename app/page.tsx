@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DemoWalkthrough from "@/components/agency/DemoWalkthrough";
 import { HOME_FAQ, PORTAL, SERVICES, WORKSPACE } from "@/components/mk/content";
+import PricingPlans from "@/components/mk/PricingPlans";
 import HandsHero from "@/components/mk/HandsHero";
 import "@/components/mk/mk.css";
 import "./home-redesign.css";
@@ -58,6 +59,8 @@ export default function HomePage() {
           </div>
           <Link className="sfb-launch-button" href="/platform">Explore the platform <span aria-hidden="true">↗</span></Link>
         </section>
+
+        <section id="pricing" className="sfb-launch-section"><PricingPlans /></section>
 
         <section className="sfb-launch-section sfb-launch-faq">
           <p className="sfb-launch-label">FAQ</p>

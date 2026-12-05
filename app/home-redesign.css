@@ -1,9 +1,9 @@
 .sfb-launch {
-  --launch-bg: #f7f7f5;
+  --launch-bg: #fff;
   --launch-ink: #111;
-  --launch-muted: #595959;
-  --launch-accent: #111;
-  --launch-line: #d8d8d3;
+  --launch-muted: #626262;
+  --launch-accent: #1d1e22;
+  --launch-line: #e6e6e6;
   background: var(--launch-bg);
   color: var(--launch-ink);
   font-family: var(--font-inter), sans-serif;
@@ -67,7 +67,7 @@
   justify-items: center;
   gap: 1rem;
   text-align: center;
-  background: #efefec;
+  background: #f7f7f7;
 }
 .sfb-launch-start h2 { margin-bottom: 0; }
 .sfb-launch-start > a:last-child { text-decoration: underline; }
@@ -85,3 +85,5 @@
   .sfb-launch-features, .sfb-launch-grid { grid-template-columns: 1fr; }
 }
 
+
+.sfb-launch-section :is(h2,h3){font-family:var(--font-geist-sans),var(--font-inter),sans-serif;font-weight:500}.sfb-launch-section h2{letter-spacing:-.045em}.sfb-launch-features li,.sfb-launch-grid article{border-radius:16px;background:#f7f7f7;margin:0}.sfb-launch-features,.sfb-launch-grid{gap:12px}

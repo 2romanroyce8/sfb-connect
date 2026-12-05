@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { Inter, IBM_Plex_Mono, Instrument_Serif, DM_Sans } from "next/font/google";
 import "./theme-tokens.css";
 import "./globals.css";
@@ -67,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${mono.variable} ${instrumentSerif.variable} ${dmSans.variable}`}
+      className={`${inter.variable} ${mono.variable} ${instrumentSerif.variable} ${dmSans.variable} ${GeistSans.variable}`}
       suppressHydrationWarning
     >
       <head>
