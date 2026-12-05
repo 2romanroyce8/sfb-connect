@@ -19,7 +19,7 @@ export default async function PortalLayout({ children }: { children: React.React
         <nav className="flex gap-5 text-[14px]" style={{ color: "var(--mk-muted)" }} aria-label="Portal"><Link href="/portal" className="hover:text-black">Overview</Link><Link href="/portal/onboarding" className="hover:text-black">Onboarding</Link></nav>
       </header>
       <main className="px-5 pb-20 pt-8 max-w-[1000px] mx-auto">{children}</main>
-      <footer className="text-center text-[12.5px] pb-10" style={{ color: "var(--mk-muted)" }}>Portal by {r.ctx.brand.name}, powered by <a href="https://www.sfbconnect.com" className="underline">SFB Connect</a></footer>
+      <footer className="text-center text-[12.5px] pb-10" style={{ color: "var(--mk-muted)" }}>Portal by {r.ctx.brand.name}</footer>
     </div>
   );
 }

@@ -25,12 +25,12 @@ export default async function DemoPage({ params }: { params: { agency: string; s
         <div className="text-center max-w-[780px] mx-auto mb-10">
           <span className="mk-chip mb-5">A personalized demo</span>
           <h1 className="text-[40px] sm:text-[60px] mt-4">What an AI assistant could do for {d.businessName}.</h1>
-          <p className="mt-6 text-[17px] leading-relaxed" style={{ color: "var(--mk-muted)" }}>Prepared by {d.brand.name}{d.pack ? ` for ${d.pack.name.toLowerCase()}` : ""}. Try each part below. Simulated parts are labeled.</p>
+          <p className="mt-6 text-[17px] leading-relaxed" style={{ color: "var(--mk-muted)" }}>Prepared by {d.brand.name}{d.pack ? ` for ${d.pack.name.toLowerCase()}` : ""}. Watch the guided walkthrough and pause to try the available live parts.</p>
           {d.pack && d.pack.services.length > 0 && <div className="mt-6 flex flex-wrap gap-2 justify-center">{d.pack.services.map((s) => <span key={s} className="mk-chip">{s}</span>)}</div>}
         </div>
-        <PublicDemo agency={d.agencySlug} slug={d.slug} trade={demoToTrade(d)} cta={cta} />
+        <PublicDemo agency={d.agencySlug} slug={d.slug} trade={demoToTrade(d)} config={d.config} cta={cta} />
       </main>
-      <footer className="text-center text-[12.5px] pb-10" style={{ color: "var(--mk-muted)" }}>Powered by <a href="https://www.sfbconnect.com" className="underline">SFB Connect</a></footer>
+      <footer className="text-center text-[12.5px] pb-10" style={{ color: "var(--mk-muted)" }}>Demo · sample data · Prepared by {d.brand.name}</footer>
     </div>
   );
 }

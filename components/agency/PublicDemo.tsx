@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import DemoStage from "@/components/mk/DemoStage";
+import DemoWalkthrough from "@/components/agency/DemoWalkthrough";
 import type { Trade } from "@/lib/mk/trades";
 
 type Ev = "demo_opened" | "session_started" | "chat_started" | "voice_started" | "audit_requested" | "cta_clicked";
-export default function PublicDemo({ agency, slug, trade, cta }: { agency: string; slug: string; trade: Trade; cta: { href: string; label: string } | null }) {
+export default function PublicDemo({ agency, slug, trade, cta, config }: { agency: string; slug: string; trade: Trade; config?: unknown; cta: { href: string; label: string } | null }) {
   const session = useRef<string | null>(null); const fired = useRef<Set<string>>(new Set()); const [ready, setReady] = useState(false);
   // Anonymous analytics: one random session id per browser tab (sessionStorage, no cookies). Each event type is counted once per session except CTA clicks.
   async function send(event: Ev) {
@@ -17,7 +17,7 @@ export default function PublicDemo({ agency, slug, trade, cta }: { agency: strin
       <div className="rounded-[14px] px-4 py-3 text-[12.5px] mb-6" style={{ background: "var(--mk-bg2)", border: "1px solid var(--mk-border)", color: "var(--mk-muted)" }}>
         This page counts visits and button clicks (not who you are) so {trade.biz.length ? "the agency that sent it" : "the sender"} can see whether it was useful. No ad tracking and no cookies. Live voice calls use your microphone only after you press the button.
       </div>
-      <DemoStage showTrades={false} fixedTrade={trade} demo={{ agency, slug }} onEvent={(e) => void send(e)} />
+      <DemoWalkthrough trade={trade} config={config} cta={cta} demo={{ agency, slug }} onEvent={(e) => void send(e)} />
       {cta && <div className="mt-8 text-center"><a href={cta.href} target={cta.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" onClick={() => void send("cta_clicked")} className="mk-btn mk-btn-primary">{cta.label}</a></div>}
       <span hidden data-ready={ready} />
     </div>

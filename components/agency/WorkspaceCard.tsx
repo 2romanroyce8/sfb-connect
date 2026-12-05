@@ -1,0 +1,2 @@
+export const panelStyle = { background: "var(--hx-111111)", border: "1px solid rgb(var(--w) / 0.1)" };
+export function WorkspaceCard({title,children}:{title:string;children:React.ReactNode}) {return <section className="rounded-[14px] p-5" style={panelStyle}><h2 className="text-[16px] font-semibold mb-3">{title}</h2><div className="text-[13px] leading-relaxed text-[color:var(--hx-a1a1a6)]">{children}</div></section>;}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import DemoStage from "@/components/mk/DemoStage";
+import DemoWalkthrough from "@/components/agency/DemoWalkthrough";
 import { HOME_FAQ, PORTAL, SERVICES, WORKSPACE } from "@/components/mk/content";
 import HandsHero from "@/components/mk/HandsHero";
 import "@/components/mk/mk.css";
@@ -27,7 +27,7 @@ export default function HomePage() {
         <section id="demo" className="sfb-launch-section sfb-launch-demo">
           <p className="sfb-launch-label">Interactive demo</p>
           <h2>See what your prospect opens.</h2>
-          <div className="mk"><DemoStage sideBySide /></div>
+          <div className="mk"><DemoWalkthrough cta={{ href: "/book", label: "Book a walkthrough" }} /></div>
         </section>
 
         <section id="features" className="sfb-launch-section">
