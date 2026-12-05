@@ -78,19 +78,6 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         <ThemeSync />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "SFB Connect",
-              url: siteUrl,
-              description:
-                "AI Presence Optimization — SFB Connect analyzes and optimizes the digital signals AI systems use when evaluating and recommending businesses.",
-            }),
-          }}
-        />
         {children}
       </body>
     </html>

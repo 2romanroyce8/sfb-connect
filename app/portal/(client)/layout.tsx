@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import "@/components/mk/mk.css";
 import { getPortalContext } from "@/lib/agency/portalContext";
 export const dynamic = "force-dynamic";
-export const metadata = { robots: { index: false, follow: false } };
+export async function generateMetadata() {
+ const r=await getPortalContext(); const name=r.status==="ok"?r.ctx.brand.name:"Client portal"; const title=`${name} · Client portal`;
+ return {title:{absolute:title},description:"Your agency client workspace.",openGraph:{title,siteName:name,description:"Client workspace.",images:[]},twitter:{title,description:"Client workspace.",images:[]},icons:{icon:r.status==="ok"&&r.ctx.brand.logoUrl?[{url:r.ctx.brand.logoUrl}]:[],apple:[]},robots:{index:false,follow:false}};
+}
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const r = await getPortalContext();
